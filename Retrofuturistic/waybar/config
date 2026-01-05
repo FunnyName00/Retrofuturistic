@@ -1,1 +1,182 @@
-../../dotfiles-swayfx/.config/waybar/config
+{
+  "layer": "bottom",
+  "spacing": 0,
+  "height": 0,
+  "margin-bottom": 0,
+  "margin-top": 15,
+  "position": "top",
+  "margin-right": 250,
+  "margin-left": 250,
+
+  "modules-left": [
+    "group/bootmenu",
+    "hyprland/workspaces",
+    "sway/workspaces"
+  ],
+  "modules-center": [
+    "custom/applauncher"
+  ],
+  "modules-right": [
+    "tray",
+    "battery",
+    "group/backlights",
+    "pulseaudio",
+    "temperature",
+    "group/technics",
+    "clock"
+
+  ],
+
+  "group/backlights":{
+    "click-to-reveal" : "true",
+    "orientation" : "inherit",
+    "drawer":{
+      "transition-duration": 500,
+        "children-class": "bootmenu-item",
+        "transition-left-to-right": true
+      },
+    "modules":[
+      "backlight",
+      "backlight/slider"
+    ]
+  },
+
+  "group/bootmenu":{
+
+    "orientation" : "inherit",
+    "drawer":{
+      "transition-duration": 500,
+        "children-class": "bootmenu-item",
+        "transition-left-to-right": true
+      },
+    "modules":[
+      "custom/quit",
+      "custom/reboot",
+      "custom/logout"
+    ]
+  },
+
+
+  "group/technics":{
+    "orientation" : "inherit",
+    "drawer": {
+        "transition-duration": 500,
+        "children-class": "not-power",
+        "transition-left-to-right": false},
+
+    "modules":[
+      "network",
+      "cpu",
+      "memory"
+
+    ],
+    "click-to-reveal" : "true"
+  },
+  "hyprland/workspaces": {
+    "disable-scroll": true,
+    "all-outputs": false,
+    "tooltip": false
+  },
+  "sway/workspaces": {
+    "disable-scroll": true,
+    "all-outputs": false,
+    "tooltip": false
+  },
+  "custom/applauncher": {
+    "format": "〇",
+    "on-click": "pgrep wofi >/dev/null 2>&1 && killall wofi || wofi --show drun --location=top -y 15",
+    "tooltip": false
+  },
+  "tray": {
+    "spacing": 10,
+    "tooltip": false
+  },
+  "clock": {
+    "format": "󰅐 {:%H:%M}",
+    "tooltip": false
+  },
+  "network": {
+    "format-wifi": "{bandwidthDownBits}",
+    "format-ethernet": "{bandwidthDownBits}",
+    "format-disconnected": " No Network",
+    "interval": 5,
+    "tooltip": false
+  },
+  "pulseaudio": {
+    "scroll-step": 5,
+    "max-volume": 150,
+    "format": "{icon} {volume}%",
+    "format-bluetooth": "{icon} {volume}%",
+    "format-icons": [
+      "",
+      "",
+      " "
+    ],
+    "nospacing": 1,
+    "format-muted": " ",
+    "on-click": "pavucontrol",
+    "tooltip": false
+  },
+  "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰂄{capacity}%",
+    "format-alt": "{icon} {time}",
+    "format-full": "󱈑 {capacity}%",
+    "format-icons": [
+      "󱊡",
+      "󱊢",
+      "󱊣"
+    ]
+  },
+  "cpu": {
+    "interval": 10,
+    "format": "{}% ",
+    "max-length": 10
+  },
+
+  "memory": {
+    "interval": 30,
+    "format": "{}% RAM",
+    "max-length": 10
+  },
+
+  "custom/reboot": {
+    "format": "",
+    "tooltip": false,
+    "on-click": "exec reboot"
+  },
+  "custom/quit": {
+    "format": "",
+    "tooltip": false,
+    "on-click": "exec poweroff"
+  },
+  "custom/logout": {
+    "format": "󰍃",
+    "tooltip": false,
+    "on-click": "exec swaymsg exit"
+  },
+
+  "backlight/slider": {
+    "min": 10,
+    "max": 100,
+    "orientation": "horizontal",
+    "device": "intel_backlight"
+  },
+  "backlight": {
+    "device": "intel_backlight",
+    "format": "{percent}% {icon}",
+    "format-icons": [""]
+  },
+  "temperature": {
+    // "thermal-zone": 2,
+    // "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
+  "critical-threshold": 80,
+  "format-critical": "{temperatureC}°C ",
+  "format": "{temperatureC}°C "
+}
+}
